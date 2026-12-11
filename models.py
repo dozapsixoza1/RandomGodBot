@@ -1,6 +1,6 @@
 import config
 import time
-from sqlalchemy import Table,MetaData,Column,Integer,String,ForeignKey,Binary,Boolean
+from sqlalchemy import Table,MetaData,Column,Integer,String,ForeignKey,LargeBinary,Boolean
 from sqlalchemy.orm import mapper
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
@@ -18,16 +18,13 @@ class User(Base):
 	user_name = Column(String)
 	language = Column(String)
 
-
 	def __init__(self, user_id, user_name, language):
 		self.user_id = user_id
 		self.user_name = user_name,
 		self.language = language
 
-
 	def __repr__(self):
-		return "<User(user_id='%s', user_name='%s', language='%s')>" % (
-								 self.user_id, self.user_name, self.language)
+		return "<User(user_id='%s', user_name='%s', language='%s')>" % (self.user_id, self.user_name, self.language)
 
 
 class DrawProgress(Base):
@@ -43,7 +40,6 @@ class DrawProgress(Base):
 	post_time = Column(String)
 	end_time = Column(String)
 
-
 	def __init__(self, user_id, chanel_id, chanel_name, text, file_type, file_id, winers_count, post_time, end_time):
 		self.user_id = str(user_id)
 		self.chanel_id = str(chanel_id)
@@ -55,19 +51,9 @@ class DrawProgress(Base):
 		self.post_time = post_time
 		self.end_time = end_time
 
-
 	def __repr__(self):
-		return "<DrawProgress(id='%s', user_id='%s', chanel_id='%s', chanel_name='%s', text='%s', file_type='%s', file_id='%s', winers_count='%s', post_time='%s', end_time='%s')>" % (
-								self.id,
-								self.user_id,
-								self.chanel_id,
-								self.chanel_name,
-								self.text,
-								self.file_type,
-								self.file_id,
-								self.winers_count,
-								self.post_time,
-								self.end_time)
+		return "<DrawProgress(id='%s', user_id='%s', chanel_id='%s', chanel_name='%s', text='%s', file_type='%s', file_id='%s', winers_count='%s', post_time='%s', end_time='%s')>" % (self.id, self.user_id, self.chanel_id, self.chanel_name, self.text, self.file_type, self.file_id, self.winers_count, self.post_time, self.end_time)
+
 
 class DrawNot(Base):
 	__tablename__ = 'notposted'
@@ -82,7 +68,6 @@ class DrawNot(Base):
 	post_time = Column(String)
 	end_time = Column(String)
 
-
 	def __init__(self, id, user_id, chanel_id, chanel_name, text, file_type, file_id, winers_count, post_time, end_time):
 		self.id = id
 		self.user_id = str(user_id)
@@ -95,20 +80,8 @@ class DrawNot(Base):
 		self.post_time = post_time
 		self.end_time = end_time
 
-
 	def __repr__(self):
-		return "<notposted(id='%s', user_id='%s', chanel_id='%s', chanel_name='%s', text='%s', file_type='%s', file_id='%s', winers_count='%s', post_time='%s', end_time='%s')>" % (
-								self.id,
-								self.user_id,
-								self.chanel_id,
-								self.chanel_name,
-								self.text,
-								self.file_type,
-								self.file_id,
-								self.winers_count,
-								self.post_time,
-								self.end_time)
-
+		return "<notposted(id='%s', user_id='%s', chanel_id='%s', chanel_name='%s', text='%s', file_type='%s', file_id='%s', winers_count='%s', post_time='%s', end_time='%s')>" % (self.id, self.user_id, self.chanel_id, self.chanel_name, self.text, self.file_type, self.file_id, self.winers_count, self.post_time, self.end_time)
 
 
 class Draw(Base):
@@ -125,7 +98,6 @@ class Draw(Base):
 	post_time = Column(String)
 	end_time = Column(String)
 
-
 	def __init__(self, id, user_id, message_id, chanel_id, chanel_name, text, file_type, file_id, winers_count, post_time, end_time):
 		self.id = id
 		self.user_id = str(user_id)
@@ -139,24 +111,8 @@ class Draw(Base):
 		self.post_time = post_time
 		self.end_time = end_time
 
-
 	def __repr__(self):
-		return "<DrawProgress(id='%s', user_id='%s', message_id='%s' chanel_id='%s', chanel_name='%s', text='%s', file_type='%s', file_id='%s', winers_count='%s', post_time='%s', end_time='%s')>" % (
-								self.id,
-								self.user_id,
-								self.message_id,
-								self.chanel_id,
-								self.chanel_name,
-								self.text,
-								self.file_type,
-								self.file_id,
-								self.winers_count,
-								self.post_time,
-								self.end_time)
-
-
-
-
+		return "<DrawProgress(id='%s', user_id='%s', message_id='%s' chanel_id='%s', chanel_name='%s', text='%s', file_type='%s', file_id='%s', winers_count='%s', post_time='%s', end_time='%s')>" % (self.id, self.user_id, self.message_id, self.chanel_id, self.chanel_name, self.text, self.file_type, self.file_id, self.winers_count, self.post_time, self.end_time)
 
 
 class SubscribeChannel(Base):
@@ -166,17 +122,13 @@ class SubscribeChannel(Base):
 	user_id = Column(String)
 	channel_id = Column(String)
 
-
 	def __init__(self, draw_id, user_id, channel_id):
 		self.draw_id = draw_id
 		self.user_id = user_id
 		self.channel_id = channel_id
 
-
 	def __repr__(self):
-		return "<channel(id='%s', draw_id='%s', user_id='%s', channel_id='%s')>" % (
-			self.id, self.draw_id, self.user_id, self.channel_id)
-
+		return "<channel(id='%s', draw_id='%s', user_id='%s', channel_id='%s')>" % (self.id, self.draw_id, self.user_id, self.channel_id)
 
 
 class DrawPlayer(Base):
@@ -186,24 +138,20 @@ class DrawPlayer(Base):
 	user_id = Column(String)
 	user_name = Column(String)
 
-
 	def __init__(self, draw_id, user_id, user_name):
 		self.draw_id = draw_id
 		self.user_id = user_id
 		self.user_name = user_name
 
-
 	def __repr__(self):
-		return "<Player(draw_id='%s', user_id='%s', user_name='%s')>" % (
-			self.draw_id, self.user_id, self.user_name)
-
+		return "<Player(draw_id='%s', user_id='%s', user_name='%s')>" % (self.draw_id, self.user_id, self.user_name)
 
 
 class State(Base):
 	__tablename__ = 'user_state'
 	user_id = Column(Integer, primary_key=True)
 	state = Column(String)
-	arg = Column(Binary)
+	arg = Column(LargeBinary)
 
 	def __init__(self, user_id, state, arg):
 		self.user_id = user_id
@@ -211,9 +159,4 @@ class State(Base):
 		self.arg = arg
 
 	def __repr__(self):
-		return "<State(user_id='%s', state='%s', arg='%s')>" % (
-								 self.user_id, self.state, self.arg)
-
-
-
-
+		return "<State(user_id='%s', state='%s', arg='%s')>" % (self.user_id, self.state, self.arg)
